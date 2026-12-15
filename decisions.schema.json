@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://star.local/schemas/decision.schema.json",
+  "title": "Single-Mind Decision Record",
+  "description": "一行一个决定。owner 永远是 self；没有复查日期不算负责。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "ts",
+    "task",
+    "decision",
+    "owner",
+    "authority",
+    "expected_outcome",
+    "confidence",
+    "falsifier",
+    "review_date",
+    "reversibility",
+    "status",
+    "dissent",
+    "audit_ref"
+  ],
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "pattern": "^d-[0-9]{8}-[0-9]{3,}$",
+      "examples": ["d-20261215-001"]
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "owner": {
+      "const": "self"
+    },
+    "authority": {
+      "const": "single-signer"
+    },
+    "expected_outcome": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "原文明确给出才填数值；否则 null，不编造精度。"
+    },
+    "falsifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "可观察的证伪条件；写“效果不好”不算。"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "reversibility": {
+      "type": "string",
+      "enum": ["reversible", "costly", "irreversible"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "reviewed", "wrong", "right", "abandoned"]
+    },
+    "dissent": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["user_position", "my_position", "overruled"],
+          "properties": {
+            "user_position": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "my_position": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "overruled": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "audit_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "任务链接、文件路径、消息 ID 或哈希。"
+    },
+    "actual_outcome": {
+      "type": ["string", "null"],
+      "maxLength": 2000
+    },
+    "lesson": {
+      "type": ["string", "null"],
+      "maxLength": 1000
+    }
+  }
+}
