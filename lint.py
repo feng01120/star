@@ -28,6 +28,8 @@ except ImportError:  # 换机器时给出可读提示，而不是一串 tracebac
 
 BASE = Path(__file__).resolve().parent
 CN_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
+# 运行时生成、不入库的目录：README 会提到它们，但新克隆里不存在。
+GENERATED_DIRS = {"probes"}
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -80,7 +82,7 @@ def check_readme_map() -> list[str]:
     files = {p.name for p in BASE.iterdir() if p.is_file() and p.name != ".DS_Store"}
     dirs = {p.name for p in BASE.iterdir() if p.is_dir()}
     problems = []
-    for name in sorted(listed - files - dirs):
+    for name in sorted(listed - files - dirs - GENERATED_DIRS):
         problems.append(f"README 文件地图列了不存在的文件：{name}")
     for name in sorted(files - listed):
         problems.append(f"README 文件地图漏了文件：{name}")

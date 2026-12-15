@@ -44,8 +44,9 @@
 需要 Python 3.10+；`lint.py` 依赖 `jsonschema`。
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/feng01120/star.git
 cd star
+pip install -r requirements.txt
 
 # 1. 检查器自检：坏回答必须被抓，理想回答必须通过
 python3 selfcheck.py --selftest
