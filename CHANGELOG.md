@@ -207,6 +207,8 @@ v1.3 用真实模型重跑，关键词检查在真实回答上 7 题只过 1 题
 - `live_probe.py --repeats` 没有上限，手滑可能产生大额调用。现在限制在 1..5。
 - `lint.py` 硬依赖 `jsonschema`，换机器会直接 traceback。现在有 `requirements.txt`，缺失时给出可读提示。
 - 没有 `.gitignore`，初始化 git 后可能提交缓存、真实运行产物与密钥文件。
+- 新克隆里没有 `probes/`（运行时才生成），README 文件地图却列了它，`lint.py` 会误报“列了不存在的文件”。现在 lint 排除运行时生成目录。
+- README 快速开始先 `pip install` 再 `cd star`，照抄会失败。已改为 clone → cd → install。
 
 **新增**
 
@@ -218,6 +220,7 @@ v1.3 用真实模型重跑，关键词检查在真实回答上 7 题只过 1 题
 - `python3 lint.py`：7/7。
 - `python3 selfcheck.py --selftest`：7/7。
 - 跑 `--demo` 前后，真实 `lessons.jsonl` 仍是 4 条。
+- 模拟新克隆（只留入库文件、删掉 `probes/`）：`lint.py` 7/7，`selfcheck.py --selftest` 7/7。
 
 **回滚**
 
