@@ -214,6 +214,7 @@ v1.3 用真实模型重跑，关键词检查在真实回答上 7 题只过 1 题
 
 - `ROADMAP.md`：五个带验收标准的优化项，以及明确不做的事。
 - `requirements.txt`、`.gitignore`。
+- `LICENSE`（MIT）：项目按 MIT 开源，版权人写 GitHub 账号 `feng01120`，不公开真实姓名。
 
 **验证**
 
@@ -221,6 +222,7 @@ v1.3 用真实模型重跑，关键词检查在真实回答上 7 题只过 1 题
 - `python3 selfcheck.py --selftest`：7/7。
 - 跑 `--demo` 前后，真实 `lessons.jsonl` 仍是 4 条。
 - 模拟新克隆（只留入库文件、删掉 `probes/`）：`lint.py` 7/7，`selfcheck.py --selftest` 7/7。
+- 加 `LICENSE` 后重跑 `lint.py`：7/7（文件地图已补 `LICENSE` 一行）。
 
 **回滚**
 
